@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="INEQUALIA - Media pembelajaran interaktif Pertidaksamaan Linear Satu Variabel untuk SMP/MTs kelas VII.">
+  <title>INEQUALIA - Petualangan Menemukan Nilai X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Beranda INEQUALIA">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12"/><path d="M6 12h12"/><path d="M6 17h12"/><circle cx="9" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+        <div class="brand-name">INEQUALIA<small>Belajar Matematika</small></div>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-page="index.html">Beranda</a></li>
+        <li><a href="materi.html" data-page="materi.html">Materi</a></li>
+        <li><a href="simulasi.html" data-page="simulasi.html">Simulasi</a></li>
+        <li><a href="evaluasi.html" data-page="evaluasi.html">Evaluasi</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-sm" href="#apersepsi">Mulai Belajar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="dot"></span> Media Pembelajaran Interaktif &bull; SMP/MTs Kelas VII</div>
+        <h1 class="hero-title">INEQUALIA</h1><p class="hero-tagline" style="font-size:1.25rem;font-weight:700;color:#35516d;margin:-8px 0 18px;">Petualangan Menemukan Nilai X</p>
+        <p class="hero-desc">Belajar <strong>Pertidaksamaan Linear Satu Variabel (PtLSV)</strong> dengan cara yang seru! Temukan konsepnya lewat masalah sehari-hari, coba simulasi interaktif, dan uji pemahamanmu dengan tantangan matematika.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apersepsi">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Mulai Belajar
+          </a>
+          <a class="btn btn-secondary" href="materi.html">Lihat Materi</a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item">
+            <div class="meta-icon navy" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></div>
+            <div class="meta-text"><strong>SMP/MTs</strong><span>Jenjang Kelas VII</span></div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon emerald" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#178a64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+            <div class="meta-text"><strong>PtLSV</strong><span>Pertidaksamaan Linear Satu Variabel</span></div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon orange" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9772b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.5" fill="#d9772b" stroke="none"/></svg></div>
+            <div class="meta-text"><strong>Pendekatan CTL</strong><span>Belajar dari konteks nyata</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="floating-badge badge-1"><span class="badge-icon orange" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9772b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg></span>Belajar jadi seru!</div>
+        <div class="hero-card-main">
+          <span class="visual-label">Contoh Pertidaksamaan</span>
+          <div class="inequality-showcase">
+            <div class="inequality-big">2<span class="var">x</span> + 4 <span class="op">&lt;</span> 12</div>
+            <p class="inequality-caption">Penyelesaiannya: <strong>x &lt; 4</strong></p>
+          </div>
+          <div class="mini-numberline">
+            <div class="numberline-track">
+              <div class="numberline-base"></div>
+              <div class="numberline-fill"></div>
+              <div class="numberline-point"></div>
+              <div class="numberline-point-label">4</div>
+            </div>
+            <div class="numberline-ticks">
+              <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box"><strong>7</strong><span>Subbab Materi</span></div>
+            <div class="stat-box"><strong>4</strong><span>Level Tantangan</span></div>
+            <div class="stat-box"><strong>10</strong><span>Soal Evaluasi</span></div>
+          </div>
+        </div>
+        <div class="floating-badge badge-2"><span class="badge-icon green" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#178a64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>Interaktif &amp; mudah</div>
+      </div>
+    </div>
+  </header>
+  <!-- FITUR UTAMA -->
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Kenapa INEQUALIA?</span>
+        <h2 class="section-title">Belajar PtLSV dengan Cara yang <span class="highlight">Lebih Bermakna</span></h2>
+        <p class="section-desc">INEQUALIA dirancang agar kamu tidak hanya menghafal rumus, tetapi benar-benar memahami konsep pertidaksamaan melalui pengalaman belajar yang aktif.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon emerald" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#178a64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+          <h3>1. Pengertian PtLSV</h3>
+          <p>Kenali apa itu pertidaksamaan linear satu variabel dan bedanya dengan persamaan.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon orange" aria-hidden="true" style="font-size:1.5rem; font-weight:800; color:#d9772b; font-family:Georgia,serif;">&lt; &gt;</div>
+          <h3>2. Simbol Pertidaksamaan</h3>
+          <p>Pahami makna simbol &lt;, &gt;, &le;, dan &ge; melalui contoh yang dekat dengan kehidupanmu.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon navy" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7 4 13h6L7 7Z"/><path d="M17 7l-3 6h6l-3-6Z"/></svg></div>
+          <h3>3. Sifat-Sifat PtLSV</h3>
+          <p>Pelajari aturan operasi pada kedua ruas, termasuk kapan tanda pertidaksamaan harus dibalik.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon navy" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>4. Cara Menyelesaikan</h3>
+          <p>Latih langkah-langkah menyelesaikan PtLSV secara sistematis dan teliti.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon emerald" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#178a64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+          <h3>5. Garis Bilangan &amp; HP</h3>
+          <p>Tampilkan himpunan penyelesaian pada garis bilangan dengan titik kosong atau titik penuh.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon orange" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d9772b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></div>
+          <h3>6. Bentuk PtLSV Lain</h3>
+          <p>Pelajari variabel di kedua ruas, tanda kurung, pecahan/desimal, dan kasus khusus.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon navy" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>7. Uji &amp; Pemodelan</h3>
+          <p>Cek jawaban dengan substitusi, tulis HP sesuai domain, dan kuasai kata kunci soal cerita.</p>
+        </article>
+        <article class="card" style="background: linear-gradient(135deg, #f0f9f6 0%, #fff 100%); border-color: #cdeee0;">
+          <div class="card-icon orange" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d9772b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4c3 0 6 3 6 6-2 0-4 1-5.5 2.5S12 16 12 18c-3 0-6-3-6-6 0-2 1-4 2.5-5.5S11 4 14 4Z"/><path d="M9 15 5 19"/><path d="m6.5 13.5 1 1"/><path d="m9.5 16.5 1 1"/></svg></div>
+          <h3>Siap Menjelajah?</h3>
+          <p>Masuk ke halaman materi dan mulai Petualangan Menemukan Nilai X sekarang.</p>
+          <a class="btn btn-primary btn-sm mt-16" href="materi.html">Buka Materi</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APERSEPSI -->
+  <section class="section section-alt" id="apersepsi">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Ayo Mulai!</span>
+        <h2 class="section-title">Masalah <span class="highlight">Kontekstual</span></h2>
+        <p class="section-desc">Sebelum masuk ke materi, coba pecahkan masalah sederhana berikut. Kamu tidak perlu takut salah — yang penting mencoba!</p>
+      </div>
+      <div class="problem-layout">
+        <div class="problem-card">
+          <span class="problem-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg> Masalah Pembuka</span>
+          <p class="problem-story">
+            Andi memiliki uang <strong>Rp20.000</strong>. Ia ingin membeli beberapa pensil yang masing-masing berharga <strong>Rp3.000</strong>. Andi tidak boleh menghabiskan uang lebih dari yang ia miliki.
+            <br><br>
+            <strong>Berapa banyak pensil maksimal yang dapat dibeli Andi?</strong>
+          </p>
+          <div class="context-visual" aria-label="Visualisasi masalah pensil">
+            <div>
+              <div class="money-tag">
+                <div class="label">Uang Andi</div>
+                <div class="amount">Rp20.000</div>
+                <div class="note">Harga 1 pensil = Rp3.000</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em;">Ilustrasi 6 pensil (batas maksimal)</div>
+              <div class="pencil-row" aria-hidden="true">
+                <div class="pencil"><div class="pencil-eraser"></div><div class="pencil-body"></div><div class="pencil-tip"></div></div>
+                <div class="pencil"><div class="pencil-eraser"></div><div class="pencil-body"></div><div class="pencil-tip"></div></div>
+                <div class="pencil"><div class="pencil-eraser"></div><div class="pencil-body"></div><div class="pencil-tip"></div></div>
+                <div class="pencil"><div class="pencil-eraser"></div><div class="pencil-body"></div><div class="pencil-tip"></div></div>
+                <div class="pencil"><div class="pencil-eraser"></div><div class="pencil-body"></div><div class="pencil-tip"></div></div>
+                <div class="pencil"><div class="pencil-eraser"></div><div class="pencil-body"></div><div class="pencil-tip"></div></div>
+              </div>
+              <div style="font-size:.82rem; color:var(--muted); margin-top:8px;">6 pensil = Rp18.000 (masih cukup) &bull; 7 pensil = Rp21.000 (kelebihan)</div>
+            </div>
+          </div>
+          <div class="context-card">
+            <div class="ctx-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d9772b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+            <div>
+              <h4>Pikirkan dulu!</h4>
+              <p>Jika Andi membeli 1 pensil, uangnya cukup. Kalau 10 pensil? Tentu tidak cukup. Lalu, di mana batasnya?</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="problem-card">
+          <div class="question-block">
+            <label class="question-label" for="ap-known"><span class="q-num">1</span>Informasi apa saja yang diketahui?</label>
+            <textarea class="input-text" id="ap-known" rows="2" placeholder="Contoh: Uang Andi Rp20.000, harga pensil Rp3.000"></textarea>
+          </div>
+          <div class="question-block">
+            <label class="question-label" for="ap-asked"><span class="q-num">2</span>Apa yang ditanyakan?</label>
+            <input class="input-text" id="ap-asked" type="text" placeholder="Tuliskan hal yang ditanyakan...">
+          </div>
+          <div class="question-block">
+            <label class="question-label" for="ap-guess"><span class="q-num">3</span>Menurutmu, berapa pensil maksimal yang bisa dibeli?</label>
+            <input class="input-text" id="ap-guess" type="number" min="0" placeholder="Masukkan perkiraan jawaban">
+            <p class="helper-text">Coba hitung dengan perkiraanmu sendiri.</p>
+          </div>
+          <div class="question-block">
+            <label class="question-label"><span class="q-num">4</span>Model matematika yang tepat adalah...</label>
+            <div class="choice-group" id="ap-model-choices">
+              <button type="button" class="choice-btn" data-value="3000x=20000">3000x = 20000</button>
+              <button type="button" class="choice-btn" data-value="3000x<=20000">3000x &le; 20000</button>
+              <button type="button" class="choice-btn" data-value="3000x>=20000">3000x &ge; 20000</button>
+            </div>
+            <p class="helper-text">Pilih tanda yang paling sesuai dengan kalimat "tidak boleh lebih dari".</p>
+          </div>
+          <div class="feedback" id="ap-feedback" aria-live="polite"></div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+            <button type="button" class="btn btn-primary" id="ap-check">Periksa Jawaban</button>
+            <button type="button" class="btn btn-secondary" id="ap-reset">Ulangi</button>
+          </div>
+          <div class="apersepsi-result" id="ap-result">
+            <h4>Hebat! Kamu sudah berpikir seperti matematikawan.</h4>
+            <p>Masalah ini dapat dimodelkan dengan pertidaksamaan:</p>
+            <div class="math-model">3000<span class="op">x</span> &le; 20000</div>
+            <p style="margin-top:12px;">Karena <strong>3000 &times; 6 = 18.000</strong> dan <strong>3000 &times; 7 = 21.000</strong> (terlalu banyak), maka banyak pensil maksimal adalah <strong>6 pensil</strong>. Inilah contoh pertidaksamaan linear satu variabel!</p>
+            <a class="btn btn-orange btn-sm mt-16" href="materi.html">Lanjut ke Materi &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRES BELAJAR -->
+  <section class="section" id="progres">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Progres Belajar</span>
+        <h2 class="section-title">Pantau <span class="highlight">Perjalanan Belajarmu</span></h2>
+        <p class="section-desc">Progresmu tersimpan otomatis di perangkat ini. Lanjutkan belajar kapan saja!</p>
+      </div>
+      <div class="progress-overview">
+        <div class="progress-overview-header">
+          <div>
+            <h3>Progres Petualanganmu</h3>
+            <p id="homeProgressLabel">0% selesai</p>
+          </div>
+          <div class="progress-percent" id="homeProgressPercent">0%</div>
+        </div>
+        <div class="progress-track" aria-label="Progres belajar">
+          <div class="progress-fill" id="homeProgressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="progress-step" id="step-apersepsi"><span class="step-dot">1</span><span>Apersepsi</span></div>
+          <div class="progress-step" id="step-materi"><span class="step-dot">2</span><span>Materi</span></div>
+          <div class="progress-step" id="step-simulasi"><span class="step-dot">3</span><span>Simulasi</span></div>
+          <div class="progress-step" id="step-evaluasi"><span class="step-dot">4</span><span>Evaluasi</span></div>
+        </div>
+        <div style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="materi.html">Lanjutkan Belajar</a>
+          <a class="btn btn-secondary btn-sm" href="evaluasi.html">Ke Evaluasi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SIMULASI -->
+  <section class="section">
+    <div class="container">
+      <div class="sim-card" style="background: linear-gradient(135deg, #0f2a4a 0%, #17406b 100%); color:#fff; border:none; padding: 40px 36px;">
+        <div class="grid-2" style="align-items:center; gap:24px;">
+          <div>
+            <span class="page-hero-badge" style="margin-bottom:14px; display:inline-flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7 4 13h6L7 7Z"/><path d="M17 7l-3 6h6l-3-6Z"/></svg> Laboratorium Interaktif</span>
+            <h2 style="font-size:clamp(1.6rem,3.5vw,2.2rem); margin-bottom:12px; line-height:1.25;">Coba Simulasi Garis Bilangan</h2>
+            <p style="color:rgba(255,255,255,0.84); line-height:1.8; max-width:560px;">Ubah tanda pertidaksamaan dan nilai batas, lalu lihat hasilnya secara langsung. Belajar konsep jadi lebih jelas karena kamu bisa bereksperimen sendiri.</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:28px; margin-bottom:20px;">
+              <div style="font-family:Georgia,serif; font-size:2.2rem; font-weight:700; margin-bottom:8px;">x <span style="color:#6ee0b8;">&ge;</span> -2</div>
+              <div style="color:rgba(255,255,255,0.75); font-size:0.9rem;">Titik penuh di -2, arah ke kanan</div>
+            </div>
+            <a class="btn btn-orange" href="simulasi.html">Buka Simulasi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12"/><path d="M6 12h12"/><path d="M6 17h12"/><circle cx="9" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+            <div class="brand-name">INEQUALIA<small>Belajar Matematika</small></div>
+          </a>
+          <p>Media pembelajaran interaktif untuk materi Pertidaksamaan Linear Satu Variabel (PtLSV) SMP/MTs Kelas VII dengan pendekatan Contextual Teaching and Learning.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi.html">Materi</a></li>
+            <li><a href="simulasi.html">Simulasi</a></li>
+            <li><a href="evaluasi.html">Evaluasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tentang</h4>
+          <ul class="footer-links">
+            <li><a href="materi.html">Materi PtLSV</a></li>
+            <li><a href="simulasi.html">Laboratorium Interaktif</a></li>
+            <li><a href="evaluasi.html#refleksi">Refleksi Belajar</a></li>
+            <li><a href="materi.html#daftar-pustaka">Daftar Pustaka</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 INEQUALIA. Media pembelajaran matematika interaktif.</span>
+        <span>Dibuat untuk pembelajaran PtLSV Kelas VII.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>try{twemoji.parse(document.body,{folder:'svg',ext:'.svg'});}catch(e){}</script>
+</body>
+</html>

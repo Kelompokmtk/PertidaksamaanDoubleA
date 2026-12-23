@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulasi interaktif Pertidaksamaan Linear Satu Variabel - INEQUALIA.">
+  <title>Simulasi & Tantangan - INEQUALIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Beranda INEQUALIA">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l4 10M9 7 5 17M14 7h5M14 12h4M14 17h5"/></svg></div>
+        <div class="brand-name">INEQUALIA<small>Belajar Matematika</small></div>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-page="index.html">Beranda</a></li>
+        <li><a href="materi.html" data-page="materi.html">Materi</a></li>
+        <li><a href="simulasi.html" data-page="simulasi.html">Simulasi</a></li>
+        <li><a href="evaluasi.html" data-page="evaluasi.html">Evaluasi</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-sm" href="evaluasi.html">Ke Evaluasi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a><span class="sep">/</span><span>Simulasi</span>
+      </div>
+      <span class="page-hero-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"><path d="M10 2v7.5L5.5 18A2 2 0 0 0 7.2 21h9.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8 2h8"/></svg>Laboratorium Interaktif</span>
+      <h1>Simulasi &amp; Tantangan Matematika</h1>
+      <p>Eksperimen dengan tanda pertidaksamaan, garis bilangan, dan langkah penyelesaian. Lalu uji kemampuanmu lewat tantangan bertingkat!</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="sim-tabs" role="tablist" aria-label="Mode simulasi">
+        <button class="sim-tab active" role="tab" aria-selected="true" data-tab="tab-sign">1. Tanda Pertidaksamaan</button>
+        <button class="sim-tab" role="tab" aria-selected="false" data-tab="tab-line">2. Garis Bilangan</button>
+        <button class="sim-tab" role="tab" aria-selected="false" data-tab="tab-solver">3. Penyelesaian Aljabar</button>
+      </div>
+
+      <!-- TAB 1: SIGN EXPLORER -->
+      <div class="sim-panel active" id="tab-sign">
+        <div class="sim-card">
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <h3 style="color:var(--navy); font-size:1.2rem; margin-bottom:4px;">Simulasi Tanda Pertidaksamaan</h3>
+              <p style="color:var(--muted); font-size:0.92rem; margin-bottom:8px;">Pilih tanda untuk melihat makna, contoh kalimat, dan cara membacanya.</p>
+              <div class="control-group">
+                <label for="signSelect">Pilih tanda</label>
+                <select id="signSelect">
+                  <option value="<">&lt; (kurang dari)</option>
+                  <option value=">">&gt; (lebih dari)</option>
+                  <option value="<=">&le; (kurang dari atau sama dengan)</option>
+                  <option value=">=">&ge; (lebih dari atau sama dengan)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="signValue">Nilai batas (contoh)</label>
+                <input type="number" id="signValue" value="10" min="-50" max="50">
+              </div>
+              <div class="info-box blue" style="margin:0;">
+                <h4>Petunjuk</h4>
+                <p>Coba ganti tanda dan nilai batas. Perhatikan bagaimana kalimat dan arti matematikanya berubah.</p>
+              </div>
+            </div>
+            <div class="sim-display">
+              <h3>Hasil Simulasi</h3>
+              <div class="result-big">
+                <div class="math-expr" id="signExpr">x <span class="op">&lt;</span> 10</div>
+                <p class="result-note" id="signReading">Dibaca: "x kurang dari 10"</p>
+              </div>
+              <div class="compare-visual" aria-label="Visualisasi perbandingan nilai">
+                <div class="compare-block left" id="compareLeft">x</div>
+                <div class="compare-sign" id="compareSign">&lt;</div>
+                <div class="compare-block right" id="compareRight">10</div>
+              </div>
+              <p style="text-align:center; font-size:.84rem; color:var(--muted); margin:-6px 0 16px;">Visualisasi: nilai <strong id="compareLeftLabel">x</strong> berada di sisi yang <strong id="compareMeaning">lebih kecil</strong> dari <strong id="compareRightLabel">10</strong>.</p>
+              <div id="signMeaning" class="info-box green" style="margin:0 0 14px;">
+                <h4>Makna</h4>
+                <p>Nilai x boleh berapa saja yang lebih kecil dari 10, tetapi 10 <strong>tidak termasuk</strong>.</p>
+              </div>
+              <div id="signExample" class="info-box orange" style="margin:0;">
+                <h4>Contoh situasi</h4>
+                <p>"Usia adik kurang dari 10 tahun" dapat ditulis sebagai x &lt; 10.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: NUMBER LINE -->
+      <div class="sim-panel" id="tab-line">
+        <div class="sim-card">
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <h3 style="color:var(--navy); font-size:1.2rem; margin-bottom:4px;">Simulasi Garis Bilangan</h3>
+              <p style="color:var(--muted); font-size:0.92rem; margin-bottom:8px;">Atur tanda dan nilai batas. Garis bilangan akan menyesuaikan secara otomatis.</p>
+              <div class="control-group">
+                <label for="nlSign">Tanda pertidaksamaan</label>
+                <select id="nlSign">
+                  <option value="<">&lt; (kurang dari)</option>
+                  <option value=">">&gt; (lebih dari)</option>
+                  <option value="<=">&le; (kurang dari atau sama dengan)</option>
+                  <option value=">=" selected>&ge; (lebih dari atau sama dengan)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="nlValue">Nilai batas: <span id="nlValueLabel" style="color:var(--emerald);">-2</span></label>
+                <div class="range-wrap">
+                  <input type="range" id="nlValue" min="-8" max="8" value="-2">
+                  <div class="range-value" id="nlValueBox">-2</div>
+                </div>
+              </div>
+              <div class="control-group">
+                <label for="nlVar">Nama variabel</label>
+                <select id="nlVar">
+                  <option value="x" selected>x</option>
+                  <option value="y">y</option>
+                  <option value="n">n</option>
+                </select>
+              </div>
+              <div class="info-box green" style="margin:0;">
+                <h4>Ingat!</h4>
+                <p><strong>&lt; atau &gt;</strong> = titik kosong. <br><strong>&le; atau &ge;</strong> = titik penuh.</p>
+              </div>
+            </div>
+            <div class="sim-display">
+              <h3>Garis Bilangan</h3>
+              <div class="result-big">
+                <div class="math-expr" id="nlExpr"><span class="xvar">x</span> <span class="op">&ge;</span> -2</div>
+                <p class="result-note" id="nlNote">Titik penuh di -2, arah ke kanan (nilai lebih besar atau sama dengan -2).</p>
+              </div>
+              <div class="nl-wrap">
+                <div class="nl-canvas-area" id="nlCanvas">
+                  <div class="nl-base"></div>
+                  <div class="nl-fill" id="nlFill"></div>
+                  <div class="nl-point" id="nlPoint"></div>
+                  <div class="nl-label" id="nlLabel">-2</div>
+                </div>
+                <div class="nl-ticks" id="nlTicks"></div>
+                <div class="nl-legend">
+                  <span class="legend-item"><span class="legend-dot" id="legendEmpty"></span> Titik kosong (tidak termasuk)</span>
+                  <span class="legend-item"><span class="legend-dot filled" id="legendFilled"></span> Titik penuh (termasuk)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- TAB 3: SOLVER -->
+      <div class="sim-panel" id="tab-solver">
+        <div class="sim-card">
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <h3 style="color:var(--navy); font-size:1.2rem; margin-bottom:4px;">Simulasi Penyelesaian Aljabar</h3>
+              <p style="color:var(--muted); font-size:0.92rem; margin-bottom:8px;">Pilih soal, lalu ikuti langkah penyelesaiannya. Kamu juga bisa mencoba memilih operasi yang tepat.</p>
+              <div class="control-group">
+                <label for="solverProblem">Pilih soal</label>
+                <select id="solverProblem">
+                  <option value="0">2x + 4 &lt; 12</option>
+                  <option value="1">3x - 5 &ge; 7</option>
+                  <option value="2">-2x + 6 &ge; 12</option>
+                  <option value="3">-4x - 8 &lt; 4</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="solverAction">Pilih langkah berikutnya</label>
+                <select id="solverAction" class="solver-select">
+                  <option value="">-- Pilih operasi --</option>
+                </select>
+              </div>
+              <div class="solver-actions">
+                <button class="btn btn-primary btn-sm" id="solverApply">Terapkan Langkah</button>
+                <button class="btn btn-secondary btn-sm" id="solverReset">Reset Soal</button>
+              </div>
+              <div class="feedback" id="solverFeedback" aria-live="polite"></div>
+              <div class="info-box orange" style="margin:0;">
+                <h4>Tips</h4>
+                <p>Tujuanmu adalah menyisakan x sendiri di satu ruas. Perhatikan tanda saat mengalikan/membagi bilangan negatif.</p>
+              </div>
+            </div>
+            <div class="sim-display">
+              <h3>Langkah Penyelesaian</h3>
+              <div class="result-big" style="margin-bottom:16px;">
+                <div class="math-expr" id="solverCurrent">2<span class="xvar">x</span> + 4 <span class="op">&lt;</span> 12</div>
+                <p class="result-note" id="solverStatus">Mulai dengan memilih operasi yang tepat.</p>
+              </div>
+              <div class="solver-steps" id="solverSteps"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISKUSI KELOMPOK (CTL: Learning Community) -->
+  <section class="section section-alt" id="diskusi">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Learning Community</span>
+        <h2 class="section-title">Aktivitas <span class="highlight">Diskusi Kelompok</span></h2>
+        <p class="section-desc">Belajar akan lebih seru jika kamu berdiskusi. Ajak teman sebangkumu untuk menyelesaikan aktivitas berikut.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon orange" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d9772b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Panduan Diskusi</h3>
+          <p style="margin-bottom:14px;">Diskusikan bersama temanmu (2-4 orang):</p>
+          <ul class="feature-list">
+            <li><span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4 10-10"/></svg></span><span>Buat 1 contoh masalah sehari-hari yang bisa dimodelkan dengan pertidaksamaan.</span></li>
+            <li><span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4 10-10"/></svg></span><span>Tentukan variabel, tanda pertidaksamaan, dan model matematikanya.</span></li>
+            <li><span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4 10-10"/></svg></span><span>Selesaikan model tersebut dan jelaskan artinya dalam konteks masalah.</span></li>
+            <li><span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4 10-10"/></svg></span><span>Presentasikan hasil diskusi kalian di depan kelas.</span></li>
+          </ul>
+          <div class="info-box blue" style="margin-top:18px; margin-bottom:0;">
+            <h4>Contoh ide masalah</h4>
+            <p>"Uang saku Rp50.000, ingin membeli buku Rp12.000 per buah. Berapa buku maksimal yang bisa dibeli?"</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:6px;">Catatan Hasil Diskusi</h3>
+          <p style="margin-bottom:16px;">Tuliskan hasil diskusi kelompokmu di sini agar tidak lupa.</p>
+          <div class="question-block">
+            <label class="question-label" for="diskusiMasalah">Masalah yang dipilih</label>
+            <textarea class="input-text" id="diskusiMasalah" rows="2" placeholder="Tulis masalah kontekstual..."></textarea>
+          </div>
+          <div class="question-block">
+            <label class="question-label" for="diskusiModel">Model pertidaksamaan</label>
+            <input class="input-text" id="diskusiModel" type="text" placeholder="Contoh: 12000x <= 50000">
+          </div>
+          <div class="question-block">
+            <label class="question-label" for="diskusiHasil">Penyelesaian &amp; kesimpulan</label>
+            <textarea class="input-text" id="diskusiHasil" rows="2" placeholder="Tulis penyelesaian dan kesimpulannya..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-sm" id="saveDiskusi">Simpan Catatan</button>
+          <div class="feedback" id="diskusiFeedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- TANTANGAN MATEMATIKA -->
+  <section class="section" id="tantangan">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Gamifikasi</span>
+        <h2 class="section-title">Tantangan <span class="highlight">Matematika</span></h2>
+        <p class="section-desc">Selesaikan 4 level tantangan untuk mengumpulkan poin. Setiap level harus diselesaikan sebelum membuka level berikutnya.</p>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-progress">
+          <div class="quiz-progress-top">
+            <span><strong id="challengeLevelLabel">Level 1</strong>: <span id="challengeLevelName">Mengenal Simbol</span></span>
+            <span>Poin: <strong id="challengeScore" style="color:var(--emerald);">0</strong></span>
+          </div>
+          <div class="progress-track" style="margin-bottom:0;">
+            <div class="progress-fill" id="challengeProgressFill" style="width:0%"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;" id="levelBadges">
+            <span class="pill emerald" id="badge-l1">Level 1</span>
+            <span class="pill" id="badge-l2">Level 2 </span>
+            <span class="pill" id="badge-l3">Level 3 </span>
+            <span class="pill" id="badge-l4">Level 4 </span>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="challengeCard">
+          <div class="quiz-q-meta">
+            <span class="pill emerald" id="challengeQNum">Soal 1/3</span>
+            <span class="pill orange" id="challengeQPoints">+10 poin</span>
+          </div>
+          <p class="quiz-question" id="challengeQuestion">Memuat soal...</p>
+          <div class="quiz-options" id="challengeOptions"></div>
+          <div class="feedback" id="challengeFeedback" aria-live="polite"></div>
+          <div class="quiz-explanation" id="challengeExplanation">
+            <h4>Pembahasan</h4>
+            <p id="challengeExplanationText"></p>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn btn-secondary" id="challengePrev" disabled>Kembali</button>
+            <button class="btn btn-primary" id="challengeNext">Periksa Jawaban</button>
+          </div>
+        </div>
+
+        <div class="quiz-card hidden" id="challengeLevelComplete">
+          <div style="text-align:center; padding: 10px 0;">
+            <div style="margin-bottom:10px;" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#F4A261" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 8H5a2 2 0 0 1 0-4h2"/><path d="M17 8h2a2 2 0 0 0 0-4h-2"/></svg></div>
+            <h3 style="color:var(--navy); font-size:1.6rem; margin-bottom:8px;" id="levelCompleteTitle">Level Selesai!</h3>
+            <p style="color:var(--muted); margin-bottom:20px;" id="levelCompleteText"></p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-secondary" id="retryLevelBtn">Ulangi Level</button>
+              <button class="btn btn-primary" id="nextLevelBtn">Lanjut Level Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="sim-card" style="display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+        <div>
+          <h2 style="color:var(--navy); font-size:1.6rem; margin-bottom:8px;">Siap untuk Evaluasi?</h2>
+          <p style="color:var(--muted); max-width:620px;">Setelah mencoba simulasi dan tantangan, ukur pemahamanmu melalui evaluasi akhir.</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-secondary" href="materi.html">Kembali ke Materi</a>
+          <a class="btn btn-primary" href="evaluasi.html">Mulai Evaluasi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l4 10M9 7 5 17M14 7h5M14 12h4M14 17h5"/></svg></div>
+            <div class="brand-name">INEQUALIA<small>Belajar Matematika</small></div>
+          </a>
+          <p>Media pembelajaran interaktif untuk materi Pertidaksamaan Linear Satu Variabel (PtLSV) SMP/MTs Kelas VII.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi.html">Materi</a></li>
+            <li><a href="simulasi.html">Simulasi</a></li>
+            <li><a href="evaluasi.html">Evaluasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Fitur</h4>
+          <ul class="footer-links">
+            <li><a href="simulasi.html#tab-line" id="footerLineLink">Garis Bilangan</a></li>
+            <li><a href="#tantangan">Tantangan</a></li>
+            <li><a href="evaluasi.html">Evaluasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 INEQUALIA. Media pembelajaran matematika interaktif.</span>
+        <span>Dibuat untuk pembelajaran PtLSV Kelas VII.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/simulasi.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>try{twemoji.parse(document.body,{folder:'svg',ext:'.svg'});}catch(e){}</script>
+</body>
+</html>

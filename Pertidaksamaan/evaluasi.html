@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Evaluasi dan refleksi pembelajaran PtLSV - INEQUALIA.">
+  <title>Evaluasi & Refleksi - INEQUALIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Beranda INEQUALIA">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l4 10M9 7 5 17M14 7h5M14 12h4M14 17h5"/></svg></div>
+        <div class="brand-name">INEQUALIA<small>Belajar Matematika</small></div>
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-page="index.html">Beranda</a></li>
+        <li><a href="materi.html" data-page="materi.html">Materi</a></li>
+        <li><a href="simulasi.html" data-page="simulasi.html">Simulasi</a></li>
+        <li><a href="evaluasi.html" data-page="evaluasi.html">Evaluasi</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-sm" href="#refleksi">Ke Refleksi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a><span class="sep">/</span><span>Evaluasi</span>
+      </div>
+      <span class="page-hero-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>Evaluasi &amp; Refleksi</span>
+      <h1>Uji Pemahamanmu</h1>
+      <p>Jawab soal-soal berikut untuk mengukur pemahamanmu tentang Pertidaksamaan Linear Satu Variabel. Setelah itu, isi refleksi belajarmu.</p>
+    </div>
+  </header>
+
+  <section class="section" id="evaluasi">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Authentic Assessment</span>
+        <h2 class="section-title">Evaluasi <span class="highlight">Pembelajaran</span></h2>
+        <p class="section-desc">Ada 10 soal dengan berbagai bentuk. Bacalah dengan teliti, lalu pilih atau tulis jawabanmu.</p>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-progress" id="evalProgressBarWrap">
+          <div class="quiz-progress-top">
+            <span>Soal <strong id="evalCurrent">1</strong> dari <strong id="evalTotal">10</strong></span>
+            <span id="evalAnsweredLabel">0 soal terjawab</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:0;">
+            <div class="progress-fill" id="evalProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="evalCard">
+          <div class="quiz-q-meta">
+            <span class="pill emerald" id="evalType">Pilihan Ganda</span>
+            <span class="pill" id="evalTopic">Konsep PtLSV</span>
+          </div>
+          <p class="quiz-question" id="evalQuestion"></p>
+          <div id="evalAnswerArea"></div>
+          <div class="feedback" id="evalFeedback" aria-live="polite"></div>
+          <div class="quiz-actions">
+            <button class="btn btn-secondary" id="evalPrev">Sebelumnya</button>
+            <button class="btn btn-primary" id="evalNext">Selanjutnya</button>
+          </div>
+        </div>
+
+        <div class="hidden" id="evalResultWrap">
+          <div class="result-card">
+            <div class="result-score-ring" id="scoreRing" style="--score-pct:0;">
+              <span class="score-num" id="scoreNum">0</span>
+              <span class="score-label">Skor</span>
+            </div>
+            <h2 id="resultTitle">Hasil Evaluasi</h2>
+            <p id="resultMessage"></p>
+            <div class="result-stats">
+              <div class="result-stat">
+                <strong id="resultCorrect">0</strong>
+                <span>Jawaban Benar</span>
+              </div>
+              <div class="result-stat">
+                <strong id="resultPercent">0%</strong>
+                <span>Persentase</span>
+              </div>
+              <div class="result-stat">
+                <strong id="resultLevel" style="font-size:1.1rem; line-height:1.4;">-</strong>
+                <span>Tingkat Pemahaman</span>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="retryEval">Ulangi Evaluasi</button>
+              <a class="btn btn-secondary" href="#refleksi">Lanjut ke Refleksi</a>
+            </div>
+          </div>
+
+          <div class="card mt-24" style="padding:28px;">
+            <h3 style="color:var(--navy); margin-bottom:6px;">Pembahasan Soal</h3>
+            <p style="color:var(--muted); margin-bottom:8px; font-size:0.92rem;">Pelajari kembali jawaban yang belum tepat agar pemahamanmu semakin kuat.</p>
+            <div class="review-list" id="reviewList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLEKSI -->
+  <section class="section section-alt" id="refleksi">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Reflection</span>
+        <h2 class="section-title">Refleksi <span class="highlight">Belajar</span></h2>
+        <p class="section-desc">Luangkan waktu sebentar untuk merenungkan apa yang sudah kamu pelajari hari ini.</p>
+      </div>
+
+      <div class="reflection-layout">
+        <div class="reflection-card">
+          <h3>Pertanyaan Refleksi</h3>
+          <p>Jawabanmu akan tersimpan di perangkat ini.</p>
+          <div class="reflection-q">
+            <label for="refQ1">1. Apa yang kamu pelajari hari ini?</label>
+            <textarea class="input-text" id="refQ1" rows="3" placeholder="Tuliskan hal yang kamu pelajari..."></textarea>
+          </div>
+          <div class="reflection-q">
+            <label for="refQ2">2. Bagian mana yang paling mudah?</label>
+            <textarea class="input-text" id="refQ2" rows="2" placeholder="Bagian yang menurutmu mudah..."></textarea>
+          </div>
+          <div class="reflection-q">
+            <label for="refQ3">3. Bagian mana yang masih sulit?</label>
+            <textarea class="input-text" id="refQ3" rows="2" placeholder="Bagian yang masih perlu dipelajari lagi..."></textarea>
+          </div>
+          <div class="reflection-q">
+            <label for="refQ4">4. Bagaimana pertidaksamaan digunakan dalam kehidupan sehari-hari?</label>
+            <textarea class="input-text" id="refQ4" rows="3" placeholder="Contoh penerapan dalam kehidupan sehari-hari..."></textarea>
+          </div>
+          <button class="btn btn-primary" id="saveReflection">Simpan Refleksi</button>
+          <div class="feedback" id="reflectionFeedback" aria-live="polite"></div>
+        </div>
+
+        <div class="reflection-card">
+          <h3>Kesimpulan Materi</h3>
+          <p>Berikut rangkuman hal penting yang sudah kamu pelajari.</p>
+          <ul class="summary-list">
+            <li>
+              <span class="summary-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#178a64" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+              <span><strong>PtLSV</strong> adalah pertidaksamaan yang memuat satu variabel berpangkat satu, dengan tanda &lt;, &gt;, &le;, atau &ge;.</span>
+            </li>
+            <li>
+              <span class="summary-icon">&#8826;</span>
+              <span>Simbol pertidaksamaan menunjukkan hubungan "kurang dari", "lebih dari", "kurang dari atau sama dengan", dan "lebih dari atau sama dengan".</span>
+            </li>
+            <li>
+              <span class="summary-icon" aria-hidden="true" style="font-weight:800;color:#178a64;font-family:Georgia,serif;">&lt;&gt;</span>
+              <span>Saat menyelesaikan PtLSV, tanda <strong>harus dibalik</strong> jika kedua ruas dikali atau dibagi bilangan negatif.</span>
+            </li>
+            <li>
+              <span class="summary-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#178a64" stroke-width="1.8"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></span>
+              <span>Himpunan penyelesaian dapat ditampilkan pada garis bilangan: <strong>titik kosong</strong> untuk &lt;/&gt;, <strong>titik penuh</strong> untuk &le;/&ge;.</span>
+            </li>
+            <li>
+              <span class="summary-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#178a64" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+              <span>Pertidaksamaan berguna dalam kehidupan sehari-hari, seperti menghitung batas belanja, kapasitas, usia minimal, atau batas muatan.</span>
+            </li>
+          </ul>
+          <div class="motivation-box">
+            <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9772b" stroke-width="1.8" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.8l6.5-.9L12 3Z"/></svg>Pesan Motivasi</h4>
+            <p>Belajar matematika itu seperti petualangan: mungkin ada tantangan, tetapi setiap langkah membuatmu semakin hebat. Teruslah mencoba, karena kesalahan adalah bagian dari proses belajar. Kamu sudah melakukan yang terbaik hari ini!</p>
+          </div>
+          <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-secondary btn-sm" href="materi.html">Ulangi Materi</a>
+            <a class="btn btn-primary btn-sm" href="index.html">Kembali ke Beranda</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l4 10M9 7 5 17M14 7h5M14 12h4M14 17h5"/></svg></div>
+            <div class="brand-name">INEQUALIA<small>Belajar Matematika</small></div>
+          </a>
+          <p>Media pembelajaran interaktif untuk materi Pertidaksamaan Linear Satu Variabel (PtLSV) SMP/MTs Kelas VII.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi.html">Materi</a></li>
+            <li><a href="simulasi.html">Simulasi</a></li>
+            <li><a href="evaluasi.html">Evaluasi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Belajar</h4>
+          <ul class="footer-links">
+            <li><a href="#evaluasi">Evaluasi</a></li>
+            <li><a href="#refleksi">Refleksi</a></li>
+            <li><a href="materi.html">Materi PtLSV</a></li>
+            <li><a href="materi.html#daftar-pustaka">Daftar Pustaka</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 INEQUALIA. Media pembelajaran matematika interaktif.</span>
+        <span>Dibuat untuk pembelajaran PtLSV Kelas VII.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>try{twemoji.parse(document.body,{folder:'svg',ext:'.svg'});}catch(e){}</script>
+</body>
+</html>
